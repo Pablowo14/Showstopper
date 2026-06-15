@@ -1,0 +1,140 @@
+### Variables Globales
+@host = http://localhost:8080/api
+
+# ==========================================
+# 1. REGISTRO 
+# ==========================================
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "Pablowo14",
+  "password": "Pablowo14", 
+  "email": "pablowagon03@gmail.com",
+  "riotGameName": "MTS Pablowo14",
+  "riotTagLine": "MTS"
+}
+
+###
+
+# ==========================================
+# 2. LOGIN 
+# ==========================================
+# @name loginRequest
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "Pablowo14",
+  "password": "Pablowo14"
+}
+
+###
+
+# ==========================================
+# 3. VER PERFIL
+# ==========================================
+@authToken = {{loginRequest.response.body.token}}
+
+GET {{host}}/users/me
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+# ==========================================
+# 4. CREAR EQUIPO (Requiere estar logueado)
+# ==========================================
+###
+POST {{host}}/teams
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "TestTeam",
+  "tag": "TEST",
+  "logoUrl": "https://example.com/logo.png",
+  "position": "TOP"
+}
+
+# ==========================================
+# 5. UNIRSE A UN EQUIPO (Requiere estar logueado)
+# ==========================================
+###
+POST {{host}}/teams/join
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "teamId": 1,
+  "position": "JUNGLE"
+}
+
+# ==========================================
+# 6. VER MI EQUIPO (Requiere estar logueado)
+# ==========================================
+###
+GET {{host}}/teams/me
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+# ==========================================
+# 7. EXPULSAR MIEMBRO (Solo Capitán)
+# =====================================
+DELETE {{host}}/teams/1/members/2
+Authorization: Bearer {{authToken}}
+
+### CREAR TORNEO
+POST {{host}}/tournaments
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Copa de Invierno 2024",
+  "description": "Torneo oficial de fin de año para equipos amateur.",
+  "startDate": "2024-12-20T18:00:00",
+  "format": "SINGLE_ELIMINATION",
+  "maxTeams": 16,
+  "prizePool": "500€ + Skins Exclusivas"
+}
+
+### LISTAR TODOS LOS TORNEOS
+GET {{host}}/tournaments
+Authorization: Bearer {{authToken}}
+
+### VER UN TORNEO POR ID
+GET {{host}}/tournaments/1
+Authorization: Bearer {{authToken}}
+
+### INSCRIBIR EQUIPO EN TORNEO (solo Capitán, torneo OPEN)
+POST {{host}}/tournaments/1/participants
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "teamId": 1
+}
+
+### LISTAR PARTICIPANTES DE UN TORNEO
+GET {{host}}/tournaments/1/participants
+Authorization: Bearer {{authToken}}
+
+### DESINSCRIBIR EQUIPO (por Capitán o ADMIN)
+DELETE {{host}}/tournaments/1/participants?teamId=1
+Authorization: Bearer {{authToken}}
+
+### ELIMINAR PARTICIPANTE (ADMIN)
+DELETE {{host}}/tournaments/1/participants/5
+Authorization: Bearer {{authToken}}
+
+### EJEMPLO: iniciar sesión como admin (si tienes un admin creado)
+POST {{host}}/auth/login
+Content-Type: application/json
+@name loginAdminRequest
+
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+@adminToken = {{loginAdminRequest.response.body.token}}
+
+### Usar el token admin en las peticiones: `Authorization: Bearer {{adminToken}}`

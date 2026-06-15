@@ -1,0 +1,259 @@
+.lb-page .page-shell__scroll {
+  padding-bottom: 32px;
+}
+
+.lb-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px var(--page-padding-x) 12px;
+  max-width: var(--max-content);
+  margin-inline: auto;
+}
+
+.lb-hero__title {
+  color: #fff;
+  font-size: clamp(1.5rem, 7vw, 1.875rem);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  margin: 0;
+}
+
+.lb-hero__sub {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.lb-refresh {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(201, 171, 90, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--boss-gold);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.lb-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px var(--page-padding-x);
+}
+
+.lb-centered__text {
+  color: var(--boss-gold);
+  margin-top: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+
+.lb-empty {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  margin: 0;
+}
+
+.lb-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(201, 171, 90, 0.2);
+  border-top-color: var(--boss-gold);
+  border-radius: 50%;
+  animation: lb-spin 0.75s linear infinite;
+}
+
+.lb-spinner--sm {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+
+@keyframes lb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lb-table {
+  width: 100%;
+  max-width: var(--max-content);
+  margin: 4px auto 0;
+  padding-inline: var(--page-padding-x);
+}
+
+.lb-table__head,
+.lb-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 64px 44px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.lb-table__head {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 4px;
+}
+
+.lb-col--label {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.lb-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lb-row {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
+  text-align: left;
+}
+
+.lb-row--top {
+  background: rgba(201, 171, 90, 0.06);
+  border-color: rgba(201, 171, 90, 0.12);
+}
+
+.lb-row--clickable {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.lb-row--clickable:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lb-row--clickable:focus-visible {
+  outline: 2px solid var(--boss-gold);
+  outline-offset: 2px;
+}
+
+.lb-col--player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lb-col--rank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lb-col--wr {
+  text-align: right;
+}
+
+.lb-medal {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.lb-pos {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lb-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.lb-avatar--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lb-avatar__letter {
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.lb-player-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lb-player-name {
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lb-player-games {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.lb-rank {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.lb-div {
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+.lb-wr {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (min-width: 480px) {
+  .lb-table__head,
+  .lb-row {
+    grid-template-columns: 40px 1fr 80px 52px;
+  }
+}
+
+@media (min-width: 768px) {
+  .lb-hero {
+    padding-top: 28px;
+  }
+
+  .lb-table {
+    margin-inline: auto;
+    width: 100%;
+  }
+}

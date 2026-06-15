@@ -1,0 +1,67 @@
+# ==============================================================
+# CONFIGURACIÓN DEL SERVIDOR
+# ==============================================================
+server:
+  port: 8080
+  servlet:
+    context-path: /api  
+
+# ==============================================================
+# BASE DE DATOS (MySQL)
+# ==============================================================
+spring:
+  application:
+    name: showstopper-api
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/showstopper_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ==============================================================
+  # JPA / HIBERNATE (ORM)
+  # ==============================================================
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true    
+        dialect: org.hibernate.dialect.MySQLDialect
+
+
+# ==============================================================
+# CONFIGURACIÓN PERSONALIZADA (SHOWSTOPPER)
+# ==============================================================
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000 
+
+app:
+
+# ==============================================================
+# CONFIGURACIÓN RIOT GAMES (Sacado fuera de 'app')
+# ==============================================================
+riot:
+  base-url: https://europe.api.riotgames.com 
+  api-key: ${RIOT_API_KEY}
+  region: europe
+  platform: euw1
+
+# ==============================================================
+# CONFIGURACIÓN DISCORD
+# ==============================================================
+discord:
+  enabled: ${DISCORD_ENABLED:true}
+  token: ${DISCORD_TOKEN:}
+  app-url: ${APP_URL:http://localhost:5173}
+  server-invite: https://discord.gg/G3XbE6jWz
+  oauth:
+    client-id: ${DISCORD_CLIENT_ID:}
+    client-secret: ${DISCORD_CLIENT_SECRET:}
+    redirect-uri: ${DISCORD_REDIRECT_URI:http://localhost:5173/}
+    web-redirect-uri: ${DISCORD_WEB_REDIRECT_URI:http://localhost:5173/}
+    expo-redirect-uri: ${DISCORD_EXPO_REDIRECT_URI:}
+    allowed-redirect-uris: ${DISCORD_ALLOWED_REDIRECT_URIS:http://localhost:5173/,http://192.168.1.143:5173/,https://cloak-outboard-shabby.ngrok-free.dev/}

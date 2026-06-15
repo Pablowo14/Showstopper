@@ -1,0 +1,135 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --void-dark: #090510;
+  --royal-purple: #1e1235;
+  --accent-purple: #4a2b7a;
+  --boss-gold: #c9ab5a;
+  --shimmer-gold: #f0e6d2;
+  --text-white: #e6e6e6;
+  --sett-red: #701c45;
+  --sett-red-dark: #520f26;
+  --header-height: 64px;
+  --page-padding-x: 16px;
+  --max-content: 720px;
+  --radius: 8px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-white);
+  background: var(--void-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Mobile-first: base = móvil; tablet/desktop amplían contenedor */
+.page-shell {
+  min-height: 100dvh;
+  position: relative;
+  background: linear-gradient(180deg, var(--royal-purple) 0%, var(--void-dark) 85%);
+}
+
+.page-shell__scroll {
+  min-height: 100dvh;
+  padding-top: var(--header-height);
+  padding-bottom: 48px;
+}
+
+.page-content {
+  width: 100%;
+  max-width: var(--max-content);
+  margin-inline: auto;
+  padding-inline: var(--page-padding-x);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-padding-x: 24px;
+    --max-content: 960px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --max-content: 1100px;
+  }
+}
+
+.gradient-cta {
+  background: linear-gradient(135deg, var(--sett-red), var(--sett-red-dark));
+  color: #fff;
+  border: none;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.glass-panel {
+  background: rgba(30, 18, 53, 0.55);
+  border: 1px solid rgba(201, 171, 90, 0.2);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+}
+
+.text-gold {
+  color: var(--boss-gold);
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

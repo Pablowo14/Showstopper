@@ -1,0 +1,207 @@
+:root {
+  /* Colores de marca Showstopper */
+  --ss-purple: #1e1235;
+  --ss-gold: #c9ab5a;
+  --ss-gold-light: #f0e6d2;
+  --ss-bg: #090510;
+
+  --sl-color-accent-low: var(--ss-purple);
+  --sl-color-accent: var(--ss-gold);
+  --sl-color-accent-high: var(--ss-gold-light);
+
+  --sl-color-bg: var(--ss-bg);
+  --sl-color-bg-nav: #0d0718;
+  --sl-color-bg-sidebar: #0d0718;
+  --sl-color-bg-inline-code: var(--ss-purple);
+
+  --sl-color-text: #e6e6e6;
+  --sl-color-text-accent: var(--ss-gold);
+  --sl-color-text-muted: #8f8f9e;
+
+  --sl-color-border: rgba(201, 171, 90, 0.15);
+}
+
+body {
+  background-color: var(--sl-color-bg);
+  background-image:
+    radial-gradient(circle at 50% -20%, rgba(74, 43, 122, 0.15), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(112, 28, 69, 0.05), transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--sl-color-accent) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card {
+  background-color: rgba(30, 18, 53, 0.4) !important;
+  border: 1px solid rgba(201, 171, 90, 0.2) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(10px);
+}
+
+.card .title {
+  color: var(--sl-color-accent) !important;
+  font-weight: 900 !important;
+}
+
+/* Iconos de las tarjetas en la portada (Starlight Card) */
+.card .icon {
+  color: var(--ss-gold) !important;
+}
+
+.card .icon svg {
+  fill: currentColor;
+}
+
+[data-has-sidebar] .sidebar-content {
+  border-right: 1px solid rgba(201, 171, 90, 0.1);
+}
+
+.action.primary {
+  background: linear-gradient(135deg, #701c45, #520f26) !important;
+  border: none !important;
+  color: white !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.action.primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.sl-badge {
+  border: 1px solid var(--sl-color-accent) !important;
+  background-color: rgba(201, 171, 90, 0.1) !important;
+  color: var(--sl-color-accent) !important;
+}
+
+/* —— Mermaid: contenedor y scroll (todos los diagramas) —— */
+.sl-markdown-content pre.mermaid {
+  display: block;
+  overflow: auto;
+  max-width: 100%;
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background: rgba(30, 18, 53, 0.45);
+  border: 1px solid rgba(201, 171, 90, 0.25);
+  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sl-markdown-content pre.mermaid svg {
+  display: block;
+  max-width: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 auto;
+}
+
+/* Nodos, cajas y texto (todos los tipos de diagrama) */
+.sl-markdown-content pre.mermaid .node rect,
+.sl-markdown-content pre.mermaid .node polygon,
+.sl-markdown-content pre.mermaid .node circle,
+.sl-markdown-content pre.mermaid .node path,
+.sl-markdown-content pre.mermaid .classGroup rect,
+.sl-markdown-content pre.mermaid .label-container,
+.sl-markdown-content pre.mermaid .entityBox,
+.sl-markdown-content pre.mermaid .attributeBoxOdd,
+.sl-markdown-content pre.mermaid .attributeBoxEven,
+.sl-markdown-content pre.mermaid .state-start,
+.sl-markdown-content pre.mermaid .state-end,
+.sl-markdown-content pre.mermaid .statediagram-state rect,
+.sl-markdown-content pre.mermaid .actor,
+.sl-markdown-content pre.mermaid .actor-man {
+  fill: var(--ss-purple) !important;
+  stroke: var(--ss-gold) !important;
+  stroke-width: 2px !important;
+}
+
+.sl-markdown-content pre.mermaid .nodeLabel,
+.sl-markdown-content pre.mermaid .label,
+.sl-markdown-content pre.mermaid .classTitle,
+.sl-markdown-content pre.mermaid .classText,
+.sl-markdown-content pre.mermaid .entityLabel,
+.sl-markdown-content pre.mermaid .relationshipLabel,
+.sl-markdown-content pre.mermaid .stateTitle,
+.sl-markdown-content pre.mermaid .actor tspan,
+.sl-markdown-content pre.mermaid text:not(.messageText) {
+  fill: var(--ss-gold-light) !important;
+  color: var(--ss-gold-light) !important;
+}
+
+.sl-markdown-content pre.mermaid .edgePath path,
+.sl-markdown-content pre.mermaid .relation,
+.sl-markdown-content pre.mermaid .messageLine0,
+.sl-markdown-content pre.mermaid .messageLine1,
+.sl-markdown-content pre.mermaid .transition {
+  stroke: var(--ss-gold) !important;
+}
+
+.sl-markdown-content pre.mermaid .messageText,
+.sl-markdown-content pre.mermaid .loopText,
+.sl-markdown-content pre.mermaid .noteText {
+  fill: var(--ss-gold-light) !important;
+}
+
+.sl-markdown-content pre.mermaid .note {
+  fill: var(--ss-purple) !important;
+  stroke: var(--ss-gold) !important;
+}
+
+.sl-markdown-content pre.mermaid .activation0,
+.sl-markdown-content pre.mermaid .activation1,
+.sl-markdown-content pre.mermaid .activation2 {
+  fill: rgba(201, 171, 90, 0.35) !important;
+  stroke: var(--ss-gold) !important;
+}
+
+.sl-markdown-content pre.mermaid marker path {
+  fill: var(--ss-gold) !important;
+  stroke: var(--ss-gold) !important;
+}
+
+.sl-markdown-content pre.mermaid .cluster rect {
+  fill: rgba(30, 18, 53, 0.55) !important;
+  stroke: var(--ss-gold) !important;
+}
+
+.sl-markdown-content pre.mermaid .cluster-label .nodeLabel {
+  fill: var(--ss-gold) !important;
+}
+
+/* —— Diagrama de clases: tamaño extra —— */
+.class-diagram-showstopper {
+  overflow: auto;
+  margin: 1.5rem 0 2.5rem;
+  padding: 0.5rem;
+  background: rgba(30, 18, 53, 0.5);
+  border: 1px solid rgba(201, 171, 90, 0.3);
+  border-radius: 12px;
+}
+
+.class-diagram-showstopper pre.mermaid {
+  margin: 0;
+  border: none;
+  background: transparent;
+  padding: 1.5rem 2rem 2.5rem;
+  width: max-content;
+  min-width: 100%;
+  zoom: 2.75;
+}
+
+@supports not (zoom: 1) {
+  .class-diagram-showstopper pre.mermaid svg {
+    transform: scale(2.75);
+    transform-origin: top left;
+    margin-bottom: 180%;
+  }
+}
+
+.class-diagram-showstopper pre.mermaid svg {
+  min-width: 1600px;
+}

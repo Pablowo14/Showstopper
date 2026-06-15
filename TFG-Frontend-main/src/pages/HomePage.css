@@ -1,0 +1,189 @@
+.home-hero {
+  min-height: min(70vh, 520px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px var(--page-padding-x) 40px;
+  text-align: center;
+}
+
+.home-hero__title {
+  font-size: clamp(3rem, 14vw, 5.5rem);
+}
+
+.home-hero__subtitle {
+  color: #b0a0cc;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin: 20px 0 40px;
+  opacity: 0.85;
+}
+
+.home-cta {
+  width: min(100%, 320px);
+  padding: 18px 24px;
+  font-size: 16px;
+  border-bottom: 4px solid var(--boss-gold);
+}
+
+.home-features {
+  margin-top: -12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-feature {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(30, 18, 53, 0.5);
+  border-radius: 4px;
+  padding: 28px;
+  text-align: center;
+}
+
+.home-feature__stat {
+  color: var(--boss-gold);
+  font-size: 40px;
+  font-weight: 900;
+  margin: 0 0 4px;
+}
+
+.home-feature__title {
+  color: #fff;
+  font-size: 15px;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.home-feature__desc {
+  color: #8f8f9e;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.home-section {
+  margin-top: 30px;
+}
+
+.home-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.home-section__title {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.home-section__more {
+  color: var(--boss-gold);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.home-tournament-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.home-tournament-row__accent {
+  width: 4px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.home-tournament-row__info {
+  flex: 1;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-tournament-row__info strong {
+  font-size: 13px;
+}
+
+.home-tournament-row__info span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.home-tournament-row__badge {
+  margin-right: 12px;
+  padding: 3px 8px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.home-player-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.home-player-row__pos {
+  width: 26px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.home-player-row__pos--top {
+  color: var(--boss-gold);
+}
+
+.home-player-row__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.home-player-row__icon--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--boss-gold);
+  font-weight: 900;
+}
+
+.home-player-row__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.home-player-row__info span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.home-player-row__wr {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+}

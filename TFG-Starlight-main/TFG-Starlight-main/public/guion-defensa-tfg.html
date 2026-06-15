@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Showstopper — Guion defensa TFG (15 min)</title>
+  <style>
+    :root {
+      --bg: #0f0a1a;
+      --panel: #1a1230;
+      --border: rgba(201, 171, 90, 0.25);
+      --gold: #c9ab5a;
+      --gold-dim: #8a7848;
+      --text: #e8e4f0;
+      --muted: #9a92b0;
+      --accent: #7289da;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --mono: "Cascadia Code", "Consolas", monospace;
+      --sans: "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 1.25rem 1rem;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+    }
+    nav h2 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin: 1rem 0 0.5rem;
+    }
+    nav h2:first-child { margin-top: 0; }
+    nav a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    nav a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    main {
+      padding: 2rem 2.5rem 4rem;
+      max-width: 920px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      color: var(--gold);
+      margin: 0 0 0.25rem;
+      font-weight: 800;
+    }
+    .subtitle { color: var(--muted); margin: 0 0 1.5rem; }
+    h2 {
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.05rem; margin: 1.5rem 0 0.75rem; color: #d4c8f0; }
+    p { margin: 0.6rem 0; }
+    a { color: var(--accent); }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge--time { background: rgba(201, 171, 90, 0.2); color: var(--gold); }
+    .badge--live { background: rgba(74, 222, 128, 0.15); color: var(--ok); }
+    .badge--sql { background: rgba(114, 137, 218, 0.2); color: var(--accent); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .card--warn { border-color: rgba(251, 191, 36, 0.4); }
+    .card--ok { border-color: rgba(74, 222, 128, 0.35); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 0.75rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: rgba(201, 171, 90, 0.1); color: var(--gold); }
+    code, pre {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: rgba(0,0,0,0.35);
+      border-radius: 4px;
+    }
+    code { padding: 0.1em 0.35em; }
+    pre {
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      margin: 0.75rem 0;
+    }
+    ol.steps { padding-left: 1.25rem; }
+    ol.steps li { margin: 0.4rem 0; }
+    .timeline-row td:first-child { white-space: nowrap; font-weight: 600; color: var(--gold); }
+    .check { list-style: none; padding: 0; }
+    .check li {
+      padding: 0.35rem 0 0.35rem 1.6rem;
+      position: relative;
+    }
+    .check li::before {
+      content: "☐";
+      position: absolute;
+      left: 0;
+      color: var(--gold-dim);
+    }
+    .phrase {
+      margin: 0.75rem 0;
+      padding: 0.65rem 0.9rem;
+      border-left: 3px solid var(--gold);
+      background: rgba(201, 171, 90, 0.08);
+      font-style: italic;
+      color: #d8d0ec;
+    }
+    .file-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+    }
+    .file-grid div {
+      padding: 0.4rem 0.6rem;
+      background: rgba(0,0,0,0.25);
+      border-radius: 6px;
+    }
+    .layer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .layer span {
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .layer span:nth-child(1) { border-color: rgba(114,137,218,0.5); }
+    .layer span:nth-child(2) { border-color: rgba(201,171,90,0.5); }
+    .layer span:nth-child(3) { border-color: rgba(74,222,128,0.4); }
+    .layer span:nth-child(4) { border-color: rgba(248,113,113,0.4); }
+    h4 {
+      font-size: 0.95rem;
+      color: #c4b8e8;
+      margin: 1.25rem 0 0.5rem;
+    }
+    ul.detail { margin: 0.4rem 0 0.8rem 1.1rem; }
+    ul.detail li { margin: 0.35rem 0; }
+    @media print {
+      nav { display: none; }
+      .layout { grid-template-columns: 1fr; }
+      main { padding: 1rem; }
+      body { background: #fff; color: #111; }
+      .card { border-color: #ccc; }
+    }
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; height: auto; }
+      main { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav>
+      <h2>Guion</h2>
+      <a href="#prep">Preparación BD</a>
+      <a href="#cuentas">Cuentas</a>
+      <a href="#guion-15">15 minutos</a>
+      <a href="#bloque-0">0. Apertura</a>
+      <a href="#bloque-1">1. Documentación</a>
+      <a href="#bloque-2">2. Área pública</a>
+      <a href="#bloque-3">3. Jugador</a>
+      <a href="#bloque-4">4. Admin</a>
+      <a href="#bloque-5">5. Código</a>
+      <a href="#codigo-arq">Arquitectura</a>
+      <a href="#codigo-backend">Backend detalle</a>
+      <a href="#codigo-riot">Riot API</a>
+      <a href="#codigo-frontend">Frontend detalle</a>
+      <a href="#codigo-transversal">Transversal</a>
+      <a href="#bloque-6">6. Cierre</a>
+      <h2>Referencia</h2>
+      <a href="#checklist">Checklist funciones</a>
+      <a href="#matriz">Matriz manual</a>
+      <a href="#plan-b">Plan B</a>
+      <a href="#tests">Tests automáticos</a>
+    </nav>
+
+    <main>
+      <h1>Showstopper — Guion defensa TFG</h1>
+      <p class="subtitle">15:00 exactos · Documentación + demo + código (backend y frontend) · Basado en la plantilla de pruebas, adaptado a la BD demo de mayo 2026.</p>
+
+      <section id="prep">
+        <h2>Preparación antes de la defensa</h2>
+
+        <div class="card card--warn">
+          <strong>Orden recomendado</strong> (no improvisar datos el día D):
+          <ol class="steps">
+            <li><code>mvn clean</code> en <code>TFG-Backend</code> (borra <code>target/</code> y MapStruct generado).</li>
+            <li>Migraciones MySQL <strong>V1–V5</strong> ya aplicadas.</li>
+            <li>Si faltan seeds: <code>seed_leaderboard_players.sql</code>.</li>
+            <li><span class="badge badge--sql">SQL</span> <code>reset_demo_database.sql</code> — limpia torneos, equipos y usuarios viejos; <strong>conserva los 9 seeds</strong>.</li>
+            <li><span class="badge badge--sql">SQL</span> <code>demo_tfg_presentation.sql</code> — equipo 4/5 + torneo OPEN vacío.</li>
+            <li><code>mvn spring-boot:run</code> + frontend en <code>:5173</code>.</li>
+            <li><code>POST /api/test-riot/refresh-seed-leaderboard</code> (con <code>RIOT_API_KEY</code>).</li>
+            <li>Invitar bot Discord con <code>scope=bot applications.commands</code>.</li>
+          </ol>
+        </div>
+
+        <h3>Qué queda en la base de datos</h3>
+        <table>
+          <thead><tr><th>Dato</th><th>Origen</th></tr></thead>
+          <tbody>
+            <tr><td>9 jugadores leaderboard</td><td>Seeds (Riot real)</td></tr>
+            <tr><td>Admin</td><td><code>admin@showstopper.gg</code> al arrancar backend</td></tr>
+            <tr><td>Equipo «Showstopper Demo» (4/5)</td><td>SQL demo — hueco SUPPORT</td></tr>
+            <tr><td>Torneo OPEN sin inscritos</td><td>SQL demo</td></tr>
+            <tr><td><strong>10º jugador (tú)</strong></td><td><span class="badge badge--live">En vivo</span> registro + unirse al equipo + Riot/Discord</td></tr>
+            <tr><td>Bracket ONGOING</td><td><span class="badge badge--live">En vivo</span> tras inscribir equipo completo</td></tr>
+          </tbody>
+        </table>
+
+        <p><strong>No ejecutar</strong> <code>data.sql</code> (esquema obsoleto).</p>
+      </section>
+
+      <section id="cuentas">
+        <h2>Cuentas y entorno</h2>
+        <table>
+          <thead><tr><th>Rol</th><th>Acceso</th><th>Uso en demo</th></tr></thead>
+          <tbody>
+            <tr><td>Administrador</td><td><code>admin@showstopper.gg</code> / <code>admin123</code></td><td>Panel admin, torneos, bracket, cuentas</td></tr>
+            <tr><td>Jugador seed</td><td><code>seed.ailu@moo.showstopper.local</code> / <code>password</code></td><td>Leaderboard, perfil público (opcional)</td></tr>
+            <tr><td><strong>Presentador (tú)</strong></td><td>Registro en la app</td><td>5º miembro, Riot, Discord, inscripción torneo</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>Comprobación</th><th>URL / acción</th></tr></thead>
+          <tbody>
+            <tr><td>Backend</td><td><code>http://localhost:8080/api</code></td></tr>
+            <tr><td>Frontend</td><td><code>http://localhost:5173</code></td></tr>
+            <tr><td>Swagger</td><td><code>/api/swagger-ui/index.html</code></td></tr>
+            <tr><td>Starlight</td><td>Documentación del TFG</td></tr>
+            <tr><td>Bot Discord</td><td><code>/help</code>, <code>/perfil</code>, <code>/proximas</code>, <code>/equipo</code>, <code>/desvincular</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="guion-15">
+        <h2>Guion 15 minutos exactos</h2>
+        <p>Objetivo de tiempo: <strong>14:30–14:50</strong> de contenido; margen 10 s al cierre. Ensayar con cronómetro.</p>
+
+        <table class="timeline-row">
+          <thead><tr><th>Bloque</th><th>Duración</th><th>Minuto</th><th>Contenido</th></tr></thead>
+          <tbody>
+            <tr id="bloque-0"><td>0. Apertura</td><td>0:30</td><td>0:00–0:30</td><td>Problema (torneos LoL manuales), solución Showstopper, 3 repos</td></tr>
+            <tr id="bloque-1"><td>1. Documentación</td><td>2:00</td><td>0:30–2:30</td><td>Starlight: intro, análisis, diseño, BD, backend, frontend, pruebas</td></tr>
+            <tr id="bloque-2"><td>2. Demo pública</td><td>2:30</td><td>2:30–5:00</td><td>Home, i18n, torneos, leaderboard, búsqueda jugador, login</td></tr>
+            <tr id="bloque-3"><td>3. Demo jugador</td><td>3:30</td><td>5:00–8:30</td><td>Dashboard, Riot, Discord, <strong>unirse al equipo (5º)</strong>, torneo OPEN</td></tr>
+            <tr id="bloque-4"><td>4. Demo admin</td><td>3:30</td><td>8:30–12:00</td><td>Torneo ONGOING, bracket, resultado, Riot verify, cuentas</td></tr>
+            <tr id="bloque-5"><td>5. Código</td><td>2:00</td><td>12:00–14:00</td><td>Frases clave abajo; <a href="#codigo-backend">detalle ampliado</a> para estudio</td></tr>
+            <tr id="bloque-6"><td>6. Cierre</td><td>1:00</td><td>14:00–15:00</td><td><code>mvn test</code>, JaCoCo, bot Discord, fin</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3 id="bloque-2-detail">Bloque 2 — Área pública (2:30)</h3>
+        <table>
+          <thead><tr><th>Tiempo</th><th>Paso</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr><td>0:00</td><td><code>/</code> ventana ~390 px</td><td>P1, P2</td></tr>
+            <tr><td>0:20</td><td>ES → EN</td><td>P3</td></tr>
+            <tr><td>0:35</td><td><code>/tournaments</code> → detalle</td><td>P4, P5</td></tr>
+            <tr><td>1:00</td><td><code>/leaderboard</code> (9 seeds + Riot)</td><td>P6</td></tr>
+            <tr><td>1:20</td><td><code>/players</code> → <code>Nombre#TAG</code></td><td>P7, P8</td></tr>
+            <tr><td>2:15</td><td><code>/login</code> + mencionar Discord OAuth</td><td>P10, P11</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3 id="bloque-3-detail">Bloque 3 — Jugador (3:30) — incluye tu cuenta en vivo</h3>
+        <table>
+          <thead><tr><th>Tiempo</th><th>Paso</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr><td>0:00</td><td><strong>Registro o login</strong> con tu cuenta</td><td>—</td></tr>
+            <tr><td>0:30</td><td><code>/dashboard</code> — perfil, ranked, ranking interno</td><td>J1, J2</td></tr>
+            <tr><td>1:00</td><td>Vincular Riot (reto icono) o mostrar ya vinculado</td><td>J3</td></tr>
+            <tr><td>1:15</td><td>Discord: conectar + invitación servidor; <code>/help</code> en servidor</td><td>J4, I4</td></tr>
+            <tr><td>1:30</td><td>Crear contraseña email si cuenta Discord (opcional)</td><td>—</td></tr>
+            <tr><td>1:45</td><td><code>/teams</code> → <strong>unirse a «Showstopper Demo»</strong> posición SUPPORT</td><td>J6</td></tr>
+            <tr><td>2:30</td><td>Torneo OPEN → inscribir equipo (5 con Riot)</td><td>J8</td></tr>
+            <tr><td>3:10</td><td>Mencionar rutas protegidas / toasts si falta tiempo</td><td>J9–J11</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3 id="bloque-4-detail">Bloque 4 — Admin (3:30)</h3>
+        <table>
+          <thead><tr><th>Tiempo</th><th>Paso</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr><td>0:00</td><td>Login admin → <code>/admin</code></td><td>A1</td></tr>
+            <tr><td>0:30</td><td>Crear torneo o pasar DRAFT → OPEN → <strong>ONGOING</strong></td><td>A2, A3</td></tr>
+            <tr><td>1:00</td><td><strong>Generar bracket</strong> (con equipos inscritos)</td><td>A4</td></tr>
+            <tr><td>1:30</td><td><code>/bracket/:id</code></td><td>A5</td></tr>
+            <tr><td>2:00</td><td>Reportar marcador → avance ganador</td><td>A6, A7</td></tr>
+            <tr><td>2:30</td><td>Verificar con Riot o torneo ya verificado</td><td>A8</td></tr>
+            <tr><td>3:00</td><td>Cuentas: buscar por Riot ID, activar/desactivar</td><td>A9</td></tr>
+            <tr><td>3:20</td><td>Usuario normal no accede admin</td><td>A11</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="bloque-5">
+        <h2>Bloque 5 — Explicación del código (2 min en defensa)</h2>
+        <p>En los <strong>2 minutos reglamentarios</strong> no leas todo esto: usa las <strong>frases clave</strong> y abre <strong>un archivo backend + uno frontend</strong> en el IDE. El resto de esta sección demuestra dominio técnico para preguntas del tribunal.</p>
+
+        <div class="card card--ok">
+          <h3 style="margin-top:0;color:var(--ok)">Guion de voz condensado (≈2 min)</h3>
+          <p class="phrase">«Separo responsabilidades: React solo consume la API; Spring Boot concentra reglas de torneo, seguridad JWT y llamadas a Riot y Discord.»</p>
+          <p class="phrase">«Lo más complejo del backend es <code>MatchService</code>: genera el bracket con BYEs, reporta resultados, avanza ganadores en el árbol y puede cerrar un partido consultando partidas reales en la API de Riot.»</p>
+          <p class="phrase">«En frontend, <code>DashboardPage</code> es el hub del jugador: carga perfil, ranking interno, vinculación Riot por reto de icono y Discord OAuth, todo con interceptores Axios y contexto de autenticación.»</p>
+          <p class="phrase">«Los errores de negocio salen como JSON uniforme desde <code>GlobalExceptionHandler</code>; el cliente los traduce con i18n.»</p>
+        </div>
+      </section>
+
+      <section id="codigo-arq">
+        <h2>Arquitectura en capas</h2>
+        <div class="layer">
+          <span><strong>Frontend</strong> — React + Vite, rutas, Axios, i18n</span>
+          <span><strong>Controller</strong> — REST, DTOs, validación</span>
+          <span><strong>Service</strong> — reglas de negocio</span>
+          <span><strong>Repository</strong> — JPA / MySQL</span>
+        </div>
+        <p>Flujo típico de una acción (ej. reportar partido):</p>
+        <ol class="steps">
+          <li><code>MatchController</code> recibe <code>POST</code> con JWT → Spring Security valida rol.</li>
+          <li><code>MatchService.reportResult</code> valida estado, calcula ganador, llama <code>advanceWinner</code> y notifica Discord.</li>
+          <li><code>MatchRepository</code> persiste; el frontend solo refresca el bracket vía <code>GET /tournaments/{id}/matches</code>.</li>
+        </ol>
+        <p>Integraciones externas no están en el controller: <code>RiotApiService</code> (HTTP a Riot), <code>DiscordOAuthService</code> + bot JDA (<code>DiscordBotListener</code>, slash commands).</p>
+
+        <h4>Repositorios del TFG</h4>
+        <div class="file-grid">
+          <div><strong>TFG-Backend</strong><br/>Spring Boot, seguridad, dominio</div>
+          <div><strong>TFG-Frontend</strong><br/>SPA React, guards, páginas</div>
+          <div><strong>TFG-Starlight</strong><br/>Documentación y este guion</div>
+          <div><strong>MySQL</strong><br/>Migraciones V1–V5 manuales</div>
+        </div>
+      </section>
+
+      <section id="codigo-backend">
+        <h2>Backend — <code>MatchService</code> (núcleo del torneo)</h2>
+        <p><strong>Archivo:</strong> <code>TFG-Backend/.../domain/service/MatchService.java</code></p>
+
+        <h4>1. <code>generateBracket</code> (aprox. líneas 54–118)</h4>
+        <ul class="detail">
+          <li><strong>Precondiciones:</strong> torneo en <code>ONGOING</code>; al menos un equipo inscrito; bracket aún vacío (<code>BusinessException</code> si no).</li>
+          <li><strong>Seed opcional:</strong> ordena equipos por <code>RankingService.getTeamRankScore</code> (tier/división de los 5 miembros) o mezcla aleatoria.</li>
+          <li><strong>Potencia de 2:</strong> calcula <code>slots</code> (siguiente potencia de 2 ≥ n) y rellena con <code>null</code> = <strong>BYE</strong>.</li>
+          <li><strong>Emparejamiento clásico:</strong> slot <code>i</code> vs <code>slots-1-i</code> (1 vs 8, 2 vs 7…).</li>
+          <li><strong>BYE automático:</strong> si solo hay un equipo real, el match queda <code>FINISHED</code> con ganador sin jugar.</li>
+          <li><strong>Side effect:</strong> <code>DiscordNotificationService.notifyMatchScheduled</code> por cada partido creado.</li>
+        </ul>
+        <p class="phrase">«No es un CRUD de partidos: es algoritmo de cuadro eliminatorio + persistencia + notificaciones.»</p>
+
+        <h4>2. <code>reportResult</code> (aprox. 142–180)</h4>
+        <ul class="detail">
+          <li>Rechaza si el match ya está <code>FINISHED</code>.</li>
+          <li>Marcadores incompletos → estado <code>ONGOING</code> (admin puede completar después).</li>
+          <li><strong>Empate</strong> → <code>DISPUTED</code> (no avanza ganador).</li>
+          <li>Compara <code>scoreA</code> y <code>scoreB</code>, asigna <code>winner</code>, <code>FINISHED</code>.</li>
+          <li>Invoca <code>advanceWinner(match)</code> y notifica resultado en Discord.</li>
+        </ul>
+        <p class="phrase">«El frontend no calcula el árbol: solo envía números; el servidor decide y propaga el ganador.»</p>
+
+        <h4>3. <code>verifyWithRiot</code> (aprox. 191–238)</h4>
+        <ul class="detail">
+          <li>Exige ambos equipos en el match y PUUIDs de Riot en los miembros.</li>
+          <li>Recopila listas de PUUID del equipo A y B desde <code>TeamMemberRepository</code>.</li>
+          <li>Delega en <code>riotApiService.findTournamentMatch(puuidsA, puuidsB, 20)</code>.</li>
+          <li>Si encuentra partida, traduce ganador a <code>scoreA=1, scoreB=0</code> (o al revés) y reutiliza <code>reportResult</code> — mismo camino que el admin manual.</li>
+        </ul>
+        <p class="phrase">«La pieza diferencial: automatizar el resultado leyendo una custom/ranked real de Riot, no inventar el marcador.»</p>
+
+        <h4>4. <code>advanceWinner</code> (privado, aprox. 246–278)</h4>
+        <ul class="detail">
+          <li><strong>Destino:</strong> ronda <code>round+1</code>, posición <code>(position+1)/2</code> (dos partidos de la misma ronda convergen en uno).</li>
+          <li><strong>Slot en la siguiente ronda:</strong> posición impar del partido → ganador va a <code>teamA</code>; par → <code>teamB</code>.</li>
+          <li>Si no existe el match siguiente, lo <strong>crea</strong>; si existe, rellena el hueco libre.</li>
+          <li>Cuando A y B están completos en la ronda siguiente, notifica «partido listo» por Discord.</li>
+        </ul>
+        <p class="phrase">«Sin <code>advanceWinner</code>, reportar o verificar en Riot no movería al ganador hacia la final.»</p>
+
+        <h4>Tests que demuestran que lo dominas</h4>
+        <table>
+          <thead><tr><th>Test</th><th>Qué prueba</th></tr></thead>
+          <tbody>
+            <tr><td><code>MatchServiceTest.generateBracket_createsFirstRoundAndHandlesByes</code></td><td>3 equipos → BYE y match auto-finalizado</td></tr>
+            <tr><td><code>MatchServiceTest.generateBracket_throwsWhenTournamentNotOngoing</code></td><td>Regla de estado del torneo</td></tr>
+            <tr><td><code>MatchServiceTest.generateBracket_throwsWhenBracketAlreadyExists</code></td><td>Idempotencia del bracket</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="codigo-riot">
+        <h2>Backend — <code>RiotApiService</code> y vinculación de cuenta</h2>
+        <p><strong>Archivo:</strong> <code>RiotApiService.java</code> · <strong>Vinculación:</strong> <code>UserService.startRiotLink</code> / <code>confirmRiotLink</code></p>
+
+        <h4><code>findTournamentMatch</code> (aprox. 320–361)</h4>
+        <ul class="detail">
+          <li>Toma un PUUID ancla del equipo A y pide hasta <code>maxSearch</code> IDs de partidas recientes.</li>
+          <li>Por cada partida, obtiene resumen de participantes (equipo 100 vs 200 en Match-V5).</li>
+          <li>Comprueba que hay jugadores de A y de B en <strong>equipos distintos</strong> (<code>teamId</code>); si están mezclados en el mismo lado, descarta.</li>
+          <li>Devuelve <code>winnerSide</code> (A o B) y <code>riotMatchId</code>.</li>
+        </ul>
+
+        <h4>Vinculación Riot en dos pasos (seguridad)</h4>
+        <ul class="detail">
+          <li><strong>Start:</strong> guarda en memoria (<code>RiotLinkStore</code>) el icono que debe poner el jugador + expiración; no consume el reto hasta confirmar.</li>
+          <li><strong>Confirm:</strong> consulta perfil en Riot; si el <code>profileIconId</code> coincide, persiste PUUID y Riot ID en <code>User</code>.</li>
+          <li>Evita que alguien vincule la cuenta de otro solo con conocer el email.</li>
+        </ul>
+        <p>Endpoints: <code>POST /users/me/riot/link/start</code>, <code>POST /users/me/riot/link/confirm</code>. Admin verify: <code>POST /matches/{id}/verify-riot</code> → <code>MatchController</code>.</p>
+      </section>
+
+      <section id="codigo-frontend">
+        <h2>Frontend — <code>DashboardPage.jsx</code></h2>
+        <p><strong>Archivo:</strong> <code>TFG-Frontend/src/pages/DashboardPage.jsx</code> (~780 líneas) · Ruta protegida en <code>App.jsx</code></p>
+
+        <h4>Por qué es la pantalla más compleja</h4>
+        <ul class="detail">
+          <li>Concentra <strong>estado local</strong> (perfil, partidas paginadas, modales Riot/Discord/contraseña).</li>
+          <li>Orquesta <strong>varios endpoints</strong> en paralelo al montar.</li>
+          <li>Integra <strong>Data Dragon</strong> dinámico para iconos y <code>MatchCard</code>.</li>
+          <li>No usa Redux: <code>AuthContext</code> + hooks; patrón claro para un TFG.</li>
+        </ul>
+
+        <h4>Mapa del archivo (orden de lectura en el IDE)</h4>
+        <table>
+          <thead><tr><th>Orden</th><th>Bloque</th><th>Líneas aprox.</th><th>Qué explicar</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>Constantes + <code>StatCard</code></td><td>15–51</td><td>Colores por tier; componente presentacional</td></tr>
+            <tr><td>B</td><td><code>useState</code></td><td>57–83</td><td>Separación UI / datos / modales</td></tr>
+            <tr><td>C</td><td>Data Dragon</td><td>85–92</td><td><code>useEffect</code> sin deps: versión CDN actual</td></tr>
+            <tr><td>D</td><td><code>fetchRecentMatches</code></td><td>100–116</td><td>Paginación offset; acumula en array</td></tr>
+            <tr><td>E</td><td><code>fetchProfile</code></td><td>118–142</td><td><code>refreshUser</code> + leaderboard + upcoming matches con <code>allSettled</code></td></tr>
+            <tr><td>F</td><td>Montaje</td><td>144–147</td><td>Un solo <code>useEffect</code> al entrar</td></tr>
+            <tr><td>G–H</td><td>Handlers Discord / Riot</td><td>149–220</td><td>Validación <code>Nombre#TAG</code>; flujo start → confirm sin gastar reto</td></tr>
+            <tr><td>I</td><td>Loading / error</td><td>222–244</td><td>UX si falla <code>/users/me</code></td></tr>
+            <tr><td>J–S</td><td>JSX (modales → contenido)</td><td>246–fin</td><td>Modales primero; perfil; stats; Discord; torneos; <code>MatchCard</code></td></tr>
+          </tbody>
+        </table>
+
+        <h4><code>fetchProfile</code> — detalle</h4>
+        <ul class="detail">
+          <li>Usa <code>user</code> de <code>AuthContext</code> o <code>refreshUser()</code> → <code>GET /users/me</code>.</li>
+          <li><code>Promise.allSettled</code>: si falla leaderboard o upcoming, el perfil principal sigue visible.</li>
+          <li>Busca en el leaderboard por <code>username</code> para mostrar posición global (#N).</li>
+        </ul>
+
+        <h4>Flujo Riot en UI (handlers 163–220)</h4>
+        <ol class="steps">
+          <li>Usuario escribe <code>gameName#tagLine</code>; validación en cliente.</li>
+          <li><code>POST /users/me/riot/link/start</code> → muestra icono obligatorio y fecha de expiración.</li>
+          <li>Usuario cambia icono en el cliente de LoL.</li>
+          <li><code>POST /users/me/riot/link/confirm</code> → cierra modal, <code>fetchProfile</code> + recarga partidas.</li>
+        </ol>
+
+        <h4><code>MatchCard.jsx</code> (complemento)</h4>
+        <p>Recibe objeto match del backend + <code>ddVersion</code>; pinta campeones, KDA, resultado desde Data Dragon. El dashboard solo pagina y delega visualización.</p>
+
+        <h4>Cliente HTTP — <code>api.js</code></h4>
+        <ul class="detail">
+          <li>Interceptor request: adjunta <code>Authorization: Bearer</code> salvo rutas <code>/auth/</code>.</li>
+          <li>Interceptor response: 401/403 limpia storage y toast; resto pasa por <code>getErrorMessage</code> + i18n (<code>translateBackendError.js</code>).</li>
+        </ul>
+        <p class="phrase">«El frontend no duplica reglas de torneo: confía en el JWT y en mensajes de error del backend ya traducidos.»</p>
+      </section>
+
+      <section id="codigo-transversal">
+        <h2>Transversal — Seguridad, errores y otros servicios</h2>
+
+        <h4>Seguridad (Spring Security)</h4>
+        <ul class="detail">
+          <li><code>SecurityConfig</code>: rutas públicas (<code>/auth/**</code>, <code>/leaderboard</code>, <code>/players/**</code>); resto autenticado.</li>
+          <li><code>JwtAuthenticationFilter</code>: lee Bearer, carga <code>UserDetails</code> por email, valida token.</li>
+          <li><code>@PreAuthorize("hasRole('ADMIN')")</code> en creación de torneos, admin users, etc.</li>
+          <li><code>User</code> implementa <code>UserDetails</code>; campo <code>enabled</code> para desactivar cuentas.</li>
+        </ul>
+
+        <h4><code>GlobalExceptionHandler</code></h4>
+        <ul class="detail">
+          <li><code>BusinessException</code> → 400 con mensaje claro (i18n en cliente).</li>
+          <li><code>ResourceNotFoundException</code> → 404.</li>
+          <li><code>BadCredentialsException</code> / <code>DisabledException</code> en login.</li>
+          <li>Los controllers no usan try/catch por acción: un solo formato JSON de error.</li>
+        </ul>
+
+        <h4>Otros servicios que conviene nombrar si preguntan</h4>
+        <table>
+          <thead><tr><th>Servicio</th><th>Responsabilidad</th></tr></thead>
+          <tbody>
+            <tr><td><code>TeamService</code></td><td>Un usuario — un equipo; posiciones únicas; capitán expulsa / abandono</td></tr>
+            <tr><td><code>TournamentParticipantService</code></td><td>Inscripción solo capitán, 5 miembros, todos con Riot</td></tr>
+            <tr><td><code>TournamentService</code></td><td>Estados DRAFT/OPEN/ONGOING/FINISHED; notificación Discord al cerrar con pendientes</td></tr>
+            <tr><td><code>DiscordOAuthService</code></td><td>Login y link con state; guarda <code>discord_id</code> y username</td></tr>
+            <tr><td><code>DiscordBotListener</code></td><td>Slash: help, perfil, proximas, equipo, desvincular; DM bienvenida</td></tr>
+            <tr><td><code>RankingService</code></td><td>Puntuación de equipo para seed del bracket</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Discord OAuth en frontend</h4>
+        <p><code>DiscordOAuthCallbackHandler</code> en la raíz <code>/</code>: intercambia <code>code</code> por JWT; redirige a dashboard o admin. Redirect URI debe coincidir con portal de Discord y <code>DISCORD_ALLOWED_REDIRECT_URIS</code>.</p>
+
+        <h4>Preguntas del tribunal — respuestas rápidas</h4>
+        <table>
+          <thead><tr><th>Pregunta</th><th>Respuesta corta</th></tr></thead>
+          <tbody>
+            <tr><td>¿Por qué no lógica en el controller?</td><td>Controllers finos; testeo de reglas en services con Mockito</td></tr>
+            <tr><td>¿Por qué JPA y no SQL a mano?</td><td>Entidades alineadas con dominio; migraciones SQL versionadas (V1–V5)</td></tr>
+            <tr><td>¿Cómo evitas abuso de la API de Riot?</td><td>Modo STRICT/LENIENT; reto de icono; búsqueda acotada (20 partidas)</td></tr>
+            <tr><td>¿Mobile?</td><td>CSS mobile-first; misma SPA; Expo opcional con mismos endpoints</td></tr>
+            <tr><td>¿Doble eliminatorio / round robin?</td><td>Enum <code>TournamentFormat</code>; bracket actual solo single elimination — trabajo futuro</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="checklist">
+        <h2>Checklist funciones (todas en la defensa)</h2>
+        <h3>Público</h3>
+        <ul class="check">
+          <li>Home, mobile-first, i18n ES/EN</li>
+          <li>Torneos listado y detalle</li>
+          <li>Leaderboard y búsqueda jugador</li>
+          <li>Registro y login (email + Discord)</li>
+        </ul>
+        <h3>Jugador</h3>
+        <ul class="check">
+          <li>Dashboard, Riot, Discord, contraseña email</li>
+          <li>Crear/unirse equipo, inscripción torneo</li>
+        </ul>
+        <h3>Admin</h3>
+        <ul class="check">
+          <li>CRUD torneo, estados, bracket, reporte, verify Riot</li>
+          <li>Gestión cuentas</li>
+        </ul>
+        <h3>Integraciones</h3>
+        <ul class="check">
+          <li>JWT, Riot API, Discord OAuth + bot slash</li>
+          <li><code>mvn test</code>, documentación Starlight</li>
+        </ul>
+      </section>
+
+      <section id="plan-b">
+        <h2>Plan B</h2>
+        <table>
+          <thead><tr><th>Si falla…</th><th>Alternativa</th></tr></thead>
+          <tbody>
+            <tr><td>Riot API</td><td>Leaderboard ya refrescado; reporte manual; tests mockeados</td></tr>
+            <tr><td>Discord OAuth</td><td>Login email; captura del flujo Discord</td></tr>
+            <tr><td>Backend caído</td><td>Vídeo grabado + <code>mvn test</code></td></tr>
+            <tr><td>Slash no aparecen</td><td>Reinvitar bot con <code>applications.commands</code></td></tr>
+            <tr><td>Equipo incompleto en torneo</td><td>Completar 5º miembro antes de inscribir</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="matriz">
+        <h2>Matriz manual (semana previa)</h2>
+        <p>Probar al menos: login admin/jugador, unirse a equipo, inscripción OPEN, generar bracket ONGOING, reportar partido, admin cuentas, <code>mvn test</code>.</p>
+      </section>
+
+      <section id="tests">
+        <h2>Tests automatizados</h2>
+        <pre>cd TFG-Backend
+mvn test</pre>
+        <p>Perfil <code>test</code>, H2 en memoria. Evidencia: BUILD SUCCESS + cobertura JaCoCo.</p>
+      </section>
+
+      <section>
+        <h2>Qué no hacer en 15 min</h2>
+        <ul>
+          <li>Recorrer todo el repositorio archivo por archivo.</li>
+          <li>Depender de que alguien juegue una ranked en vivo para verify-riot.</li>
+          <li>Improvisar datos de torneo sin el reset SQL previo.</li>
+        </ul>
+      </section>
+
+      <p style="margin-top:3rem;color:var(--muted);font-size:0.85rem;">
+        Showstopper TFG · Pablo Vázquez González · Guion generado para defensa — abrir en navegador (file:// o servir desde Starlight <code>public/</code>).
+      </p>
+    </main>
+  </div>
+</body>
+</html>

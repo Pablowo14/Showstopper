@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:showstopper_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        format_sql: false
+    show-sql: false
+
+jwt:
+  secret: test-secret
+
+riot:
+  api-key: test-riot-key
+
+discord:
+  enabled: false
+  token: ""
+

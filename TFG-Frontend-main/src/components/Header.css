@@ -1,0 +1,183 @@
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(200, 170, 110, 0.15);
+  background: rgba(15, 10, 25, 0.92);
+  backdrop-filter: blur(12px);
+  min-height: var(--header-height);
+}
+
+.app-header__left,
+.app-header__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand__logo {
+  width: 30px;
+  height: 30px;
+}
+
+.brand__text {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.brand__gold {
+  color: var(--boss-gold);
+  text-shadow: 0 0 14px rgba(200, 170, 110, 0.4);
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.lang-btn,
+.login-btn,
+.logout-btn {
+  border: 1px solid;
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: transparent;
+}
+
+.lang-btn {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.login-btn {
+  border-color: var(--boss-gold);
+  color: var(--boss-gold);
+}
+
+.logout-btn {
+  border-color: rgba(220, 80, 80, 0.9);
+  color: rgba(220, 80, 80, 0.9);
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+}
+
+.sidebar {
+  width: min(270px, 85vw);
+  height: 100%;
+  background: #120c22;
+  border-right: 1px solid rgba(201, 171, 90, 0.15);
+  padding-top: max(24px, env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-backdrop {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.55);
+  border: none;
+}
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 20px;
+}
+
+.sidebar__logo {
+  width: 26px;
+  height: 26px;
+}
+
+.sidebar__brand {
+  flex: 1;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.sidebar__close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 16px;
+}
+
+.sidebar__divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  margin: 4px 20px;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+.sidebar__link {
+  padding: 15px 24px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.sidebar__link--admin {
+  color: var(--boss-gold);
+}
+
+.sidebar__logout {
+  margin-top: auto;
+  padding: 15px 24px 24px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: rgba(220, 80, 80, 0.9);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.gold-gradient-text {
+  color: var(--boss-gold);
+  font-weight: 900;
+  line-height: 0.95;
+  text-align: center;
+  display: block;
+}
